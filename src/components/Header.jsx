@@ -190,19 +190,22 @@ const Header = () => {
                     &&
                     <>                                                  
                         <LiHeaderHamburger>
-                            <Link onClick={handleSwichMenu} to={`/`} className='linkHeader' >Init</Link>
+                            <Link onClick={handleSwichMenu} to={`/`} className='linkHeader' >Home</Link>
                         </LiHeaderHamburger>                          
+                        <LiHeaderHamburger>
+                            <Link onClick={handleSwichMenu} to={`/About`} className="linkHeader">About</Link>
+                        </LiHeaderHamburger>
                         <LiHeaderHamburger>
                             <Link onClick={handleSwichMenu} to={`/Experience`} className='linkHeader' >Experience</Link>
                         </LiHeaderHamburger>
                         <LiHeaderHamburger>
-                            <Link onClick={handleSwichMenu} to={`/Work`} className='linkHeader' >Works</Link>
+                            <Link onClick={handleSwichMenu} to={`/Work`} className='linkHeader' >Projects</Link>
                         </LiHeaderHamburger>
                         <LiHeaderHamburger>
                             <Link onClick={handleSwichMenu} to={`/Contact`} className='linkHeader' >Contact</Link>
                         </LiHeaderHamburger>                        
                         <LiHeaderHamburger>
-                            <a onClick={handleSwichMenu} href={FabianCV} download="FabianCV.pdf"  className='linkHeader'>My CV</a>
+                            <a onClick={handleSwichMenu} href={FabianCV} download="Fabian_Calderon_CV_ATS.pdf"  className='linkHeader'>My CV</a>
                         </LiHeaderHamburger>                        
                     </>                                                        
                 }                    

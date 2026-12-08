@@ -124,10 +124,10 @@ const Contact = () => {
         <TittleSection>Contact</TittleSection>
         <SubTittleSection>Get In Touch</SubTittleSection>
         <TextSection>
-            I'm currently looking for new opportunities, my inbox is always open. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+            Have a project in mind or want to connect? Get in touch to discuss enterprise web development, .NET services, Azure, and software modernization.
         </TextSection>
         <BtnContainer1>
-            <SendMsgBtn href='mailto:fcalderon@gmail.com?subject=DM&body= ¡HELLO! '>Send a MSG!</SendMsgBtn>
+            <SendMsgBtn href='mailto:fabcavi2@hotmail.com'>Send a MSG!</SendMsgBtn>
         </BtnContainer1>        
     </PrincipalDiv>
   )

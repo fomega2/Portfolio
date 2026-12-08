@@ -30,7 +30,7 @@ const PrincipalDiv = styled.div`
 const Footer = () => {
   return (
       <PrincipalDiv>
-        Designed & build by Fabián Calderón Vindas - {new Date().getFullYear()}
+        Designed & built by Fabián Calderón Vindas - {new Date().getFullYear()}
       </PrincipalDiv>
   )
 }
