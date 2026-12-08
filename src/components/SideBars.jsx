@@ -10,7 +10,7 @@ library.add({faGithub, faLinkedin});
 const SideBarL = styled.div`
     display:block;
     position: fixed;
-    color:  rgb(128, 204, 255);
+    color:  var(--accent);
     transform-origin: bottom left;
     top:50%;
     visibility: visible;
@@ -40,7 +40,7 @@ const SideBarL = styled.div`
 const SideBarR = styled.div`
     display:block;
     position: fixed;
-    color:  rgb(128, 204, 255);
+    color:  var(--accent);
     rotate:90deg;
     top:50%;
     z-index:100;
@@ -76,15 +76,15 @@ const LinkContainer = styled.div`
     gap:1em;
     margin-left:0.8%;
     margin-bottom:2rem;
-    color:  whitesmoke;
+    color:  var(--text);
     &:hover{
-        color:  rgb(128, 204, 255);
+        color:  var(--accent);
     }
 `
 
 const ProyectLink = styled.a`
     top:50%;
-    color:  whitesmoke;
+    color:  var(--text);
     font-size: 2rem;
     font-family: Arial, Helvetica, sans-serif;
     margin-left:0%;
@@ -92,13 +92,13 @@ const ProyectLink = styled.a`
     cursor: pointer;
     transition:0.7s;
     &:hover{
-        color:  rgb(128, 204, 255);
+        color:  var(--accent);
     }
 `
 
 const ProyectLinkR = styled.a`
     top:50%;
-    color:  whitesmoke;
+    color:  var(--text);
     font-size: 1.5rem;
     font-family: Arial, Helvetica, sans-serif;
     margin-left:0%;
@@ -106,7 +106,7 @@ const ProyectLinkR = styled.a`
     cursor: pointer;
     transition:0.7s;
     &:hover{
-        color:  rgb(128, 204, 255);
+        color:  var(--accent);
     }
 `
 

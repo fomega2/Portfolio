@@ -1,3 +1,4 @@
+import { usePreferences } from '../context/Preferences';
 import React from 'react'
 import styled  from 'styled-components'
 import { keyframes } from 'styled-components'
@@ -13,7 +14,7 @@ const DivPrincipalPresentation = styled.div`
     display: block;
     text-align:center;
     width: 100%;
-    color: whitesmoke;
+    color: var(--text);
     @media ${device.mobileS} {
         margin-top: 20%;
         margin-bottom: 10%;
@@ -76,15 +77,15 @@ const DivFlexPresentation = styled.div`
 `
 
 const TextAnimation = keyframes`
- 0% { background-position : -500%; color:  black}
- 50% { background-position : 500%; color:  rgb(128, 204, 255) }
- 100% { background-position : 500%; color:  black}
+ 0% { background-position : -500%; color:  var(--background)}
+ 50% { background-position : 500%; color:  var(--accent) }
+ 100% { background-position : 500%; color:  var(--background)}
 `
 
 
 const FirstTittle = styled.div`
     position:relative;
-    color:  rgb(128, 204, 255);
+    color:  var(--accent);
     font-family: 'Courier New', Courier, monospace;
     font-size: 3rem;
     font-weight: bold;
@@ -112,7 +113,7 @@ const FirstTittle = styled.div`
 
 const SecondTittle = styled.h3`
     margin: 0;
-    color:  whitesmoke;
+    color:  var(--text);
     font-family: Arial, Helvetica, sans-serif;
     font-size: 3rem;
     @media ${device.mobileS} {
@@ -136,7 +137,7 @@ const Paragraph = styled.h4`
     width:80%;
     margin-left:10%;
     margin-right:10%;
-    color:  whitesmoke;
+    color:  var(--text);
     font-family: Arial, Helvetica, sans-serif;
     font-size: 1.3rem;
     text-align: center;
@@ -159,37 +160,38 @@ const Paragraph = styled.h4`
     }
 `
 const LinkInd = styled.a`
-    color:  white;
+    color:  var(--text);
     text-decoration:none;
     cursor: pointer;
     transition: 0.6s;
     z-index:1;
     &:hover{
-        color:  rgb(128, 204, 255);
+        color:  var(--accent);
     }
 `
 
 const Presentation = () => {
+    const { t } = usePreferences();
   return (
     <DivPrincipalPresentation>
         <DivBlockPresentation>
-            <FirstTittle>Welcome to my portfolio!</FirstTittle>
-            <SecondTittle>My name is Fabián!</SecondTittle>
-            <SecondTittle>I build things for the web!</SecondTittle>
-            <Paragraph>I'm a Microsoft-certified Full Stack Software Developer from Costa Rica with 5+ years of experience building enterprise web applications, REST APIs, and integrations with C#, .NET, Azure, Angular, and React. </Paragraph>
-            <Paragraph>Learn more about my experience on {""}
-                <LinkInd href='https://www.linkedin.com/in/fabian-calderon-dev/' target={"_blank"}>LinkedIn</LinkInd>
+            <FirstTittle>{t("Welcome to my portfolio!")}</FirstTittle>
+            <SecondTittle>{t("My name is Fabián!")}</SecondTittle>
+            <SecondTittle>{t("I build things for the web!")}</SecondTittle>
+            <Paragraph>{t("I'm a Microsoft-certified Full Stack Software Developer from Costa Rica with 5+ years of experience building enterprise web applications, REST APIs, and integrations with C#, .NET, Azure, Angular, and React.")}</Paragraph>
+            <Paragraph>{t("Learn more about my experience on")}{" "}
+                <LinkInd href='https://www.linkedin.com/in/fabian-calderon-dev/' target={"_blank"}>{t("LinkedIn")}</LinkInd>
             </Paragraph>
         </DivBlockPresentation>
         <DivFlexPresentation>
         <Link to={`Experience`} className="txtRouter">
-            <FontAwesomeIcon className='iconRouter' icon="fas fa-briefcase" title='Experience'/>
+            <FontAwesomeIcon className='iconRouter' icon="fas fa-briefcase" title={t("Experience")}/>
         </Link>
         <Link to={`Work`} className="txtRouter">
-            <FontAwesomeIcon className='iconRouter' icon="fas fa-project-diagram" title='Projects' />
+            <FontAwesomeIcon className='iconRouter' icon="fas fa-project-diagram" title={t("Projects")} />
         </Link>
         <Link to={`Contact`} className="txtRouter">
-            <FontAwesomeIcon className='iconRouter' icon="fas fa-address-book" title='Contact Information' />
+            <FontAwesomeIcon className='iconRouter' icon="fas fa-address-book" title={t("Contact")} />
         </Link>
 
         </DivFlexPresentation>

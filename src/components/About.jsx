@@ -1,3 +1,4 @@
+import { usePreferences } from '../context/Preferences';
 import React from 'react'
 import styled from 'styled-components'
 import device from './Devices';
@@ -48,7 +49,7 @@ const PrincipalDiv = styled.div`
 
 const TittleSection = styled.h4`
     margin-bottom:1%;
-    color:  rgb(128, 204, 255);
+    color:  var(--accent);
     font-size: 1.5rem;
     font-weight:bold;
     font-family: Arial, Helvetica, sans-serif;
@@ -72,7 +73,7 @@ const ContainerDiv = styled.div`
 
 const AboutText = styled.div`
     width:100%;
-    color: whitesmoke;
+    color: var(--text);
     font-family: Arial, Helvetica, sans-serif;
     font-weight: 500;
     text-align: justify;
@@ -130,34 +131,25 @@ const UlTecnologiesList = styled.ul`
 
 `
 const LiTecnologiesList = styled.li`
-    color:whitesmoke;
+    color:var(--text);
 `
 
 const About = () => {
+    const { t } = usePreferences();
   return (
     <PrincipalDiv>
-        <TittleSection>About Me</TittleSection>
+        <TittleSection>{t("About Me")}</TittleSection>
         <ContainerDiv>
-            <AboutText>
-                I’m Fabián Calderón Vindas, a Microsoft-certified Full Stack Software Developer from Costa Rica with 5+ years of experience.
-                <br /><br />
-                I build enterprise web applications, REST APIs, backend services, and integrations using C#, .NET, SQL Server, Angular, React, and Microsoft Azure.
-                <br /><br />
-                My experience includes legacy system modernization, authentication and authorization, process automation, and software delivery for enterprise and Costa Rican public-sector projects. I currently work as a Software Developer at PRIDES.
-                <br /><br />
-                My background includes Systems Engineering and a degree in Teaching with an Emphasis in Systems Engineering.
-                <br /><br />
-                Technologies I work with:
-                <DivTecnologiesList>
+            <AboutText>{t("I’m Fabián Calderón Vindas, a Microsoft-certified Full Stack Software Developer from Costa Rica with 5+ years of experience.")}<br /><br />{t("I build enterprise web applications, REST APIs, backend services, and integrations using C#, .NET, SQL Server, Angular, React, and Microsoft Azure.")}<br /><br />{t("My experience includes legacy system modernization, authentication and authorization, process automation, and software delivery for enterprise and Costa Rican public-sector projects. I currently work as a Software Developer at PRIDES.")}<br /><br />{t("My background includes Systems Engineering and a degree in Teaching with an Emphasis in Systems Engineering.")}<br /><br />{t("Technologies I work with:")}<DivTecnologiesList>
                     <UlTecnologiesList>
-                        <LiTecnologiesList>C# / .NET 5-8</LiTecnologiesList>
-                        <LiTecnologiesList>SQL Server</LiTecnologiesList>
-                        <LiTecnologiesList>Microsoft Azure</LiTecnologiesList>
+                        <LiTecnologiesList>{t("C# / .NET 5-8")}</LiTecnologiesList>
+                        <LiTecnologiesList>{t("SQL Server")}</LiTecnologiesList>
+                        <LiTecnologiesList>{t("Microsoft Azure")}</LiTecnologiesList>
                     </UlTecnologiesList>
                     <UlTecnologiesList>
-                        <LiTecnologiesList>Angular</LiTecnologiesList>
-                        <LiTecnologiesList>React / Next.js</LiTecnologiesList>
-                        <LiTecnologiesList>JavaScript</LiTecnologiesList>
+                        <LiTecnologiesList>{t("Angular")}</LiTecnologiesList>
+                        <LiTecnologiesList>{t("React / Next.js")}</LiTecnologiesList>
+                        <LiTecnologiesList>{t("JavaScript")}</LiTecnologiesList>
                     </UlTecnologiesList>
                 </DivTecnologiesList>
             </AboutText>

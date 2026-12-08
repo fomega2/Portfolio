@@ -1,10 +1,11 @@
+import { usePreferences } from '../context/Preferences';
 import React from 'react'
 import styled from 'styled-components'
 import { keyframes } from 'styled-components'
 import device from './Devices';
 
 const Transition = keyframes`
-    0% { opacity: 0%}    
+    0% { opacity: 0%}
     100% { opacity: 100%}
 `
 
@@ -13,37 +14,37 @@ const PrincipalDiv = styled.div`
     flex-direction:column;
     width : 70%;
     margin-left : 15%;
-    margin-right : 15%;        
-    margin-bottom: 10%;    
-    margin-top: 10%;    
+    margin-right : 15%;
+    margin-bottom: 10%;
+    margin-top: 10%;
     animation-name:${Transition};
     animation-duration: 2s;
-    animation-iteration-count: initial;    
-    @media ${device.mobileM} { 
+    animation-iteration-count: initial;
+    @media ${device.mobileM} {
         width : 100%;
         margin-left : 0%;
-        margin-right : 0%;                
-        margin-bottom: 20%; 
-    }    
-    @media ${device.tablet} { 
+        margin-right : 0%;
+        margin-bottom: 20%;
+    }
+    @media ${device.tablet} {
         width : 70%;
         margin-left : 15%;
-        margin-right : 15%;        
-        margin-bottom: 10%;                   
+        margin-right : 15%;
+        margin-bottom: 10%;
     }
 `
 
-const TittleSection = styled.h4`    
-    
-    color:  rgb(128, 204, 255);
+const TittleSection = styled.h4`
+
+    color:  var(--accent);
     font-size: 2rem;
     font-weight:bold;
     font-family: Arial, Helvetica, sans-serif;
     text-align:center;
-    @media ${device.mobileM} { 
+    @media ${device.mobileM} {
         font-size: 1.5rem;
-    }    
-    @media ${device.tablet} { 
+    }
+    @media ${device.tablet} {
         font-size: 2rem;
     }
 `
@@ -51,84 +52,83 @@ const TittleSection = styled.h4`
 const SubTittleSection = styled.h5`
     margin-top:0%;
     margin-bottom:1%;
-    color:  rgb(128, 204, 255);
+    color:  var(--accent);
     font-size: 2.4rem;
     font-weight:bold;
     font-family: Arial, Helvetica, sans-serif;
     text-align:center;
-    @media ${device.mobileM} { 
+    @media ${device.mobileM} {
         font-size: 1.8rem;
     }
-    @media ${device.mobileL} { 
+    @media ${device.mobileL} {
         font-size: 1.8rem;
     }
-    @media ${device.tablet} { 
+    @media ${device.tablet} {
         font-size: 2.4rem;
     }
 `
 
 const TextSection = styled.p`
     margin-bottom:2.5%;
-    color:  whitesmoke;
+    color:  var(--text);
     font-size: 1.5rem;
     font-weight:600;
     font-family: Arial, Helvetica, sans-serif;
     text-align:center;
-    @media ${device.mobileM} { 
+    @media ${device.mobileM} {
         font-size: 1rem;
     }
-    @media ${device.mobileM} { 
+    @media ${device.mobileM} {
         font-size: 1rem;
     }
-    @media ${device.tablet} { 
+    @media ${device.tablet} {
         font-size: 1.5rem;
     }
 `
 
-const BtnContainer1 = styled.div`    
+const BtnContainer1 = styled.div`
     display : flex;
     justify-content: center;
 `
 
-const SendMsgBtn = styled.a`    
-    
+const SendMsgBtn = styled.a`
+
     padding: 1rem;
-    margin-top: 1rem;    
+    margin-top: 1rem;
     background-color: transparent;
     border-style: solid;
-    border-color: rgb(128, 204, 255);
-    color: rgb(128, 204, 255);
+    border-color: var(--accent);
+    color: var(--accent);
     font-weight:bold;
     font-family:Arial, Helvetica, sans-serif;
     text-decoration:none;
     cursor: pointer;
-    transition:0.7s;    
+    transition:0.7s;
     &:hover{
-        border-color:whitesmoke;
-        color:whitesmoke;
+        border-color:var(--text);
+        color:var(--text);
     }
-    @media ${device.mobileM} { 
+    @media ${device.mobileM} {
         display:block;
     }
-    @media ${device.mobileM} { 
+    @media ${device.mobileM} {
         display:block;
     }
-    @media ${device.tablet} { 
+    @media ${device.tablet} {
         display:inline;
     }
 `
 
 const Contact = () => {
+    const { t } = usePreferences();
   return (
     <PrincipalDiv>
-        <TittleSection>Contact</TittleSection>
-        <SubTittleSection>Get In Touch</SubTittleSection>
-        <TextSection>
-            Have a project in mind or want to connect? Get in touch to discuss enterprise web development, .NET services, Azure, and software modernization.
-        </TextSection>
+        <TittleSection>{t("Contact")}</TittleSection>
+        <SubTittleSection>{t("Get In Touch")}</SubTittleSection>
+        <TextSection>{t("Have a project in mind or want to connect? Get in touch to discuss enterprise web development, .NET services, Azure, and software modernization.")}</TextSection>
         <BtnContainer1>
-            <SendMsgBtn href='mailto:fabcavi2@hotmail.com'>Send a MSG!</SendMsgBtn>
-        </BtnContainer1>        
+            <SendMsgBtn href='mailto:fabcavi2@hotmail.com'>{t("Send a MSG!")}</SendMsgBtn>
+        </BtnContainer1>
     </PrincipalDiv>
   )
 }

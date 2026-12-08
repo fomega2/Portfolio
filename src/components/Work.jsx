@@ -1,3 +1,4 @@
+import { usePreferences } from '../context/Preferences';
 import React, { useEffect, useState } from 'react'
 import styled from 'styled-components'
 import { keyframes } from 'styled-components'
@@ -12,12 +13,12 @@ import BeatLoader from "react-spinners/ClipLoader";
 library.add({ faGithub, faExternalLink });
 
 const Transition = keyframes`
-    0% { opacity: 0%}    
+    0% { opacity: 0%}
     100% { opacity: 100%}
 `
 
 const ImgTransition = keyframes`
-    0% { opacity: 0%}    
+    0% { opacity: 0%}
     100% { opacity: 50%}
 `
 
@@ -25,145 +26,147 @@ const PrincipalDiv = styled.div`
     display:block;
     width : 100%;
     margin-left : 0%;
-    margin-right : 0%;        
+    margin-right : 0%;
     margin-bottom: 10%;
     animation-name:${Transition};
     animation-duration: 2s;
-    animation-iteration-count: initial;    
-    @media ${device.mobileS} { 
+    animation-iteration-count: initial;
+    @media ${device.mobileS} {
         width:100%;
         margin-top: 30%;
-    } 
-    @media ${device.mobileM} { 
+    }
+    @media ${device.mobileM} {
         width:100%;
         margin-top: 30%;
-    } 
-    @media ${device.mobileL} {         
+    }
+    @media ${device.mobileL} {
         width:100%;
         margin-top: 30%;
-    } 
-    @media ${device.tablet} { 
+    }
+    @media ${device.tablet} {
         width : 70%;
         margin-left : 15%;
         margin-right : 15%;
         margin-top: 10;
-    }      
-    @media ${device.laptop} {         
+    }
+    @media ${device.laptop} {
         width : 70%;
         margin-left : 15%;
         margin-right : 15%;
         margin-top: 10%;
-    }          
+    }
 `
 
-const TittleSection = styled.h4`    
-    display:flex;        
+const TittleSection = styled.h4`
+    display:flex;
     text-align:center;
-    color:  rgb(128, 204, 255);
+    color:  var(--accent);
     font-size: 1rem;
     font-weight:bold;
     margin-top: 0.5rem;
     margin-bottom: 0.5rem;
-    font-family: Arial, Helvetica, sans-serif;    
-    @media ${device.tablet} {         
+    font-family: Arial, Helvetica, sans-serif;
+    @media ${device.tablet} {
         font-size: 1.5rem;
-    }    
+    }
 `
 
-const TittlePrinSection = styled.h4`    
-    display:flex;        
+const TittlePrinSection = styled.h4`
+    display:flex;
     text-align:center;
-    color:  rgb(128, 204, 255);
+    color:  var(--accent);
     font-size: 1.3rem;
     font-weight:bold;
     margin-bottom: 0;
-    font-family: Arial, Helvetica, sans-serif;    
-    @media ${device.tablet} {         
+    font-family: Arial, Helvetica, sans-serif;
+    @media ${device.tablet} {
         font-size: 1.6rem;
-    }    
+    }
 `
 
-const ContainerDiv = styled.div`    
+const ContainerDiv = styled.div`
     display:flex;
     flex-direction: row;
     justify-content:center;
     margin: -1%;
     width : 100%;
     margin-left : 0%;
-    margin-right : 0%;        
-    margin-top: 2%;    
-    margin-bottom: 2%;    
+    margin-right : 0%;
+    margin-top: 2%;
+    margin-bottom: 2%;
 `
-const SpinnerDiv = styled.div`    
+const SpinnerDiv = styled.div`
     display:flex;
     flex-direction: row;
     justify-content:center;
     margin: -1%;
     width : 100%;
     margin-left : 0%;
-    margin-right : 0%;        
-    margin-top: 10%;    
-    margin-bottom: 5%;    
-    @media ${device.mobileS} { 
+    margin-right : 0%;
+    margin-top: 10%;
+    margin-bottom: 5%;
+    @media ${device.mobileS} {
         margin-top: 40%;
-    } 
-    @media ${device.mobileM} { 
+    }
+    @media ${device.mobileM} {
         margin-top: 40%;
-    } 
-    @media ${device.mobileL} {         
+    }
+    @media ${device.mobileL} {
         margin-top: 40%;
-    } 
-    @media ${device.tablet} { 
+    }
+    @media ${device.tablet} {
         margin-top: 10%;
-    }      
-    @media ${device.laptop} {                 
+    }
+    @media ${device.laptop} {
         margin-top: 10%;
-    }          
+    }
 `
 
-const ContainerTittle = styled.div`    
+const ContainerTittle = styled.div`
     display:flex;
     flex-direction: row;
     justify-content:center;
     margin: -1%;
     width : 100%;
     margin-left : 0%;
-    margin-right : 0%;        
-    margin-top: 2%;        
-    margin-bottom: 0%;        
+    margin-right : 0%;
+    margin-top: 2%;
+    margin-bottom: 0%;
 `
 
 const ButtonDivs = styled.div`
-    width: 100%;   
+    width: 100%;
     display:flex;
     justify-content:space-around;
 `
 
 const PaginatioButton = styled.button`
     background-color: transparent;
-    color: rgb(128, 204, 255);
+    color: var(--accent);
     border-style: solid;
-    border-color: rgb(128, 204, 255);
+    border-color: var(--accent);
     border-width:0.1rem;
     padding:1rem 1.5rem 1rem 1.5rem;
     font-size: 1rem;
     transition: 0.6s;
     cursor: pointer;
     &:hover{
-        color:whitesmoke;
-        border-color: whitesmoke;
+        color:var(--text);
+        border-color: var(--text);
     }
 `
 
 const ImageDiv = styled.div`
     position:relative;
-    width: 100%;   
-    display:flex;    
+    width: 100%;
+    display:flex;
     justify-content:center;
 `
 
 const Image = styled.img`
     width:800px;
+    max-width:100%;
+    object-fit:contain;
     height:430px;
     opacity:50%;
     transition: 0.6s;
@@ -172,27 +175,31 @@ const Image = styled.img`
     }
     animation-name:${ImgTransition};
     animation-duration: 2s;
-    animation-iteration-count: unset;    
-    @media ${device.mobileS} { 
+    animation-iteration-count: unset;
+    @media ${device.mobileS} {
         width:350px;
         height:200px;
-    } 
-    @media ${device.mobileM} { 
+    }
+    @media ${device.mobileM} {
         width:370px;
         height:220px;
-    } 
-    @media ${device.mobileL} {         
+    }
+    @media ${device.mobileL} {
         width:370px;
         height:220px;
-    } 
-    @media ${device.tablet} { 
+    }
+    @media ${device.tablet} {
         width:800px;
+    max-width:100%;
+    object-fit:contain;
         height:430px;
-    }      
-    @media ${device.laptop} {         
+    }
+    @media ${device.laptop} {
         width:800px;
+    max-width:100%;
+    object-fit:contain;
         height:430px;
-    }          
+    }
 `
 
 const ImageInformation = styled.div`
@@ -203,10 +210,10 @@ const ImageInformation = styled.div`
     position: absolute;
     top: 0; left: 0;
     text-align: center;
-    padding-top: 10%; 
-    background-color: rgba(0, 0, 0, 0.7);
-    color: white;
-    visibility: none; opacity: 0;
+    padding-top: 10%;
+    background-color: var(--overlay);
+    color: var(--text);
+    visibility: visible; opacity: 0;
     transition: opacity 0.3s;
     &:hover{
         visibility: visible; opacity: 1;
@@ -215,32 +222,33 @@ const ImageInformation = styled.div`
 
 const ProyectLink = styled.button`
     cursor: pointer;
-    display:flex;    
-    margin:0;    
-    border:none;    
+    display:flex;
+    margin:0;
+    border:none;
     width: 10%;
-    font-size:0.1rem;    
-    font-family: Arial, Helvetica, sans-serif;                
-    background-color: black;
-    color: rgb(128, 204, 255);
+    font-size:0.1rem;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background);
+    color: var(--accent);
     &:hover{
-        color: white;    
+        color: var(--text);
     }
-    @media ${device.mobileS} { 
+    @media ${device.mobileS} {
         width: 20%;
-    }   
-    @media ${device.mobileM} { 
+    }
+    @media ${device.mobileM} {
         width: 20%;
-    }   
-    @media ${device.mobileL} { 
+    }
+    @media ${device.mobileL} {
         width: 20%;
-    }   
-    @media ${device.tablet} { 
+    }
+    @media ${device.tablet} {
         width: 10%;
-    }   
+    }
 `
 
 const Work = () => {
+    const { t } = usePreferences();
     const imagesInfo = ProyectsInfoConstant;
     const imagesMax = imagesInfo.length - 1;
     const [imageObj, setImageObj] = useState(imagesInfo[0]);
@@ -287,10 +295,10 @@ const Work = () => {
     return (
         <PrincipalDiv>
             <ContainerTittle>
-                <TittlePrinSection>Work and some things that I've built</TittlePrinSection>
+                <TittlePrinSection>{t("Work and some things that I've built")}</TittlePrinSection>
             </ContainerTittle>
             <ContainerDiv>
-                <TittleSection> {imageObj.Name}
+                <TittleSection> {t(imageObj.Name)}
                 </TittleSection>
                 {
                     imageObj.Link.length > 0 &&
@@ -308,7 +316,7 @@ const Work = () => {
                         ?
                         <SpinnerDiv>
                             <BeatLoader
-                                color={"rgb(128, 204, 255)"}
+                                color={"var(--accent)"}
                                 size={150}
                                 aria-label="Loading Spinner"
                                 data-testid="loader"
@@ -324,16 +332,16 @@ const Work = () => {
                                         alt={imageObj.Name}
                                     />
                                     <ImageInformation>
-                                        <p>Description: {imageObj.Description}</p>
-                                        <p>Stack: {imageObj.Stack}</p>
+                                        <p>{t("Description:")}{t(imageObj.Description)}</p>
+                                        <p>{t("Stack:")}{imageObj.Stack}</p>
                                     </ImageInformation>
                                 </ImageDiv>
 
                             </ContainerDiv>
                             <ContainerDiv>
                                 <ButtonDivs>
-                                    <PaginatioButton onClick={handleSimplePaginationBack}>Back</PaginatioButton>
-                                    <PaginatioButton onClick={handleSimplePaginationNext}>Next</PaginatioButton>
+                                    <PaginatioButton onClick={handleSimplePaginationBack}>{t("Back")}</PaginatioButton>
+                                    <PaginatioButton onClick={handleSimplePaginationNext}>{t("Next")}</PaginatioButton>
                                 </ButtonDivs>
                             </ContainerDiv>
                         </>
